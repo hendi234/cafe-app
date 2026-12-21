@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=Merienda:wght@600;700&family=Playfair+Display:ital,wght@0,600;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source '../**/*.jsx';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+        'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-cafe: 'Merienda', Georgia, serif;
+    --font-quote: 'Playfair Display', Georgia, serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Latar hero & watermark biji/daun kopi (satu lapisan utuh tanpa sambungan) */
+.hero-bg-pattern {
+    background-color: #ebe7e1;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23c8bfb3' stroke-width='1.4' opacity='0.42'%3E%3Cellipse cx='42' cy='40' rx='18' ry='26' transform='rotate(-32 42 40)'/%3E%3Cpath d='M29 22 C44 36, 40 46, 54 58'/%3E%3Cellipse cx='122' cy='112' rx='16' ry='24' transform='rotate(28 122 112)'/%3E%3Cpath d='M132 94 C118 108, 124 118, 111 130'/%3E%3Cpath d='M112 36 C126 18, 142 22, 136 40 C130 50, 118 46, 112 36 Z'/%3E%3Cpath d='M112 36 C122 32, 130 30, 136 28'/%3E%3Cpath d='M28 122 C42 104, 58 108, 52 126 C46 136, 34 132, 28 122 Z'/%3E%3Cpath d='M28 122 C38 118, 46 116, 52 114'/%3E%3Ccircle cx='84' cy='82' r='2.2' fill='%23c8bfb3'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 160px 160px;
+}
+
+/* Mask foto hero: mobile potong bawah, tablet/desktop potong S-curve kanan */
+.hero-photo-mask {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L100,0 L100,90 C70,100 35,84 0,93 Z' fill='black'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L100,0 L100,90 C70,100 35,84 0,93 Z' fill='black'/%3E%3C/svg%3E");
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+}
+
+@media (min-width: 768px) {
+    .hero-photo-mask {
+        -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L86,0 C68,26 106,68 89,100 L0,100 Z' fill='black'/%3E%3C/svg%3E");
+        mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L86,0 C68,26 106,68 89,100 L0,100 Z' fill='black'/%3E%3C/svg%3E");
+    }
+}
+
+/* Tombol oranye bergaya offset border cokelat tua seperti referensi */
+.btn-cafe {
+    background-color: #f5a623;
+    color: #2b1810;
+    border: 1.5px solid #3e1f0d;
+    box-shadow: 3px 3px 0 0 #3e1f0d;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-cafe:hover {
+    background-color: #e89614;
+    transform: translate(1px, 1px);
+    box-shadow: 2px 2px 0 0 #3e1f0d;
+}
+
+.btn-cafe:active {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 0 #3e1f0d;
+}
+
+/* Animasi */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-28px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(28px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.animate-fade-up {
+    animation: fadeInUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-left {
+    animation: fadeInLeft 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-right {
+    animation: fadeInRight 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
