@@ -1,0 +1,44 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+auth.json
+
+# Dependencies & build artifacts (dibangun ulang di dalam multi-stage Docker)
+/vendor
+vendor/
+/node_modules
+node_modules/
+/rust/target
+rust/target/
+/public/build
+public/build/
+/public/hot
+public/hot
+/public/storage
+public/storage
+
+# Local SQLite & logs/caches
+database/*.sqlite
+database/*.sqlite-journal
+database/*.sqlite-wal
+storage/logs/*.log
+storage/framework/cache/data/*
+storage/framework/sessions/*
+storage/framework/views/*.php
+bootstrap/cache/*.php
+
+# Git, IDE & OS metadata
+.git
+.gitignore
+.editorconfig
+.fleet
+.idea
+.nova
+.phpunit.cache
+.phpunit.result.cache
+.vscode
+.zed
+*.log
+.DS_Store
+Thumbs.db
