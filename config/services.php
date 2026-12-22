@@ -35,4 +35,8 @@ return [
         ],
     ],
 
+    'whatsapp' => [
+        'number' => env('CAFE_WA_NUMBER'),
+    ],
+
 ];

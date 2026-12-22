@@ -309,7 +309,32 @@ class CafeController extends Controller
             ]);
         });
 
-        return response()->json($penjualan, 201);
+        // --- BUAT TAUTAN WHATSAPP ---
+        $rawPhone = DB::table('tampilans')->where('key', 'about_phone')->value('value')
+            ?? config('services.whatsapp.number');
+        $waNumber = preg_replace('/\D+/', '', (string) $rawPhone);
+        if (str_starts_with($waNumber, '0')) {
+            $waNumber = '62' . substr($waNumber, 1);
+        }
+
+        $brandName = DB::table('tampilans')->where('key', 'brand_name')->value('value') ?: 'Kedai We\'es';
+
+        $lines = [
+            "Halo {$brandName}, ada pesanan baru:",
+            "Menu: {$penjualan->nama} x{$penjualan->qty}",
+            "Harga: Rp " . number_format((float) $penjualan->harga, 0, ',', '.'),
+            "Total: Rp " . number_format((float) $penjualan->total, 0, ',', '.'),
+            "Tanggal: {$penjualan->tanggal}",
+        ];
+
+        $waUrl = $waNumber !== ''
+            ? "https://wa.me/{$waNumber}?text=" . rawurlencode(implode("\n", $lines))
+            : null;
+
+        return response()->json([
+            'penjualan' => $penjualan,
+            'wa_url' => $waUrl,
+        ], 201);
     }
 
     // --- LAPORAN -> REKAP PAKAI RUST ---
